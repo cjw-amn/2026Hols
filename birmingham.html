@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Our Birmingham Christmas Weekend</title>
+<style>
+  :root{
+    --sun:#ffd23f; --coral:#e5484d; --sea:#2e8b6a; --deep:#1f4d3d;
+    --sky:#e3f4ec; --sand:#fff4d6; --grape:#b8323a; --leaf:#4caf6d;
+    --ink:#1f2a26; --paper:#fffdf7;
+    --shadow:0 8px 24px rgba(60,45,110,.15);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;
+    color:var(--ink); background:var(--paper);
+    background-image:
+      radial-gradient(circle at 10% 0%, #fff7e0 0%, transparent 40%),
+      radial-gradient(circle at 90% 10%, #e3f4ec 0%, transparent 35%);
+    line-height:1.5; padding-bottom:60px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:relative; overflow:hidden; text-align:center;
+    padding:46px 20px 70px;
+    background:linear-gradient(160deg,#c8333b 0%, #8e1f2c 55%, #1f4d3d 100%);
+    color:#fff; border-bottom-left-radius:40px; border-bottom-right-radius:40px;
+    box-shadow:var(--shadow);
+  }
+  header h1{font-size:clamp(1.8rem,5vw,3rem); text-shadow:0 3px 0 rgba(0,0,0,.12); letter-spacing:.5px}
+  header p{margin-top:8px; font-size:1.05rem; opacity:.95}
+  .wave{position:absolute; bottom:-2px; left:0; width:100%; height:50px; display:block}
+  .sun-badge{
+    display:inline-block; margin-top:18px; background:var(--sun); color:var(--ink);
+    padding:8px 18px; border-radius:30px; font-weight:bold; box-shadow:var(--shadow);
+    font-size:.95rem;
+  }
+  .other-trip{display:inline-block; margin-top:12px; margin-left:8px; color:#fff; font-size:.85rem; font-weight:bold; text-decoration:none; border:2px solid rgba(255,255,255,.6); padding:6px 14px; border-radius:30px}
+  .other-trip:hover{background:rgba(255,255,255,.15)}
+  .floaty{position:absolute; font-size:2rem; animation:bob 4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+
+  /* ---------- COUNTDOWN ---------- */
+  #countdown{
+    max-width:760px; margin:-40px auto 0; position:relative; z-index:5;
+    background:#fff; border-radius:22px; box-shadow:var(--shadow);
+    padding:18px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+  }
+  .cd-box{background:var(--sand); border-radius:14px; padding:12px 18px; min-width:84px; text-align:center}
+  .cd-num{font-size:2rem; font-weight:bold; color:var(--coral); display:block; line-height:1}
+  .cd-lbl{font-size:.72rem; text-transform:uppercase; letter-spacing:1px; opacity:.7}
+
+  /* ---------- NAV TABS ---------- */
+  nav{
+    position:sticky; top:0; z-index:50; background:rgba(255,253,247,.92);
+    backdrop-filter:blur(8px); padding:12px; display:flex; gap:8px;
+    justify-content:center; flex-wrap:wrap; box-shadow:0 2px 12px rgba(0,0,0,.05); margin-top:24px;
+  }
+  .tab-btn{
+    border:none; cursor:pointer; font:inherit; font-weight:bold; font-size:.92rem;
+    padding:10px 18px; border-radius:30px; background:#fff; color:var(--deep);
+    box-shadow:0 2px 6px rgba(0,0,0,.08); transition:transform .15s, background .2s, color .2s;
+  }
+  .tab-btn:hover{transform:translateY(-2px)}
+  .tab-btn.active{background:var(--coral); color:#fff}
+
+  main{max-width:980px; margin:30px auto; padding:0 16px}
+  .panel{display:none; animation:fade .4s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+
+  h2.section{font-size:1.6rem; margin:8px 0 18px; display:flex; align-items:center; gap:10px}
+  h2.section .pill{font-size:.7rem; background:var(--sea); color:#fff; padding:4px 10px; border-radius:20px; font-weight:bold}
+
+  /* ---------- ITINERARY CARDS ---------- */
+  .day-card{
+    background:#fff; border-radius:20px; box-shadow:var(--shadow); margin-bottom:18px;
+    overflow:hidden; border-left:8px solid var(--sea);
+  }
+  .day-card.travel{border-left-color:var(--grape)}
+  .day-card.city{border-left-color:var(--leaf)}
+  .day-card.castle{border-left-color:var(--coral)}
+  .day-head{
+    display:flex; align-items:center; gap:14px; padding:16px 18px; cursor:pointer;
+    user-select:none;
+  }
+  .day-head:hover{background:#f6fbf8}
+  .day-emoji{font-size:1.8rem; flex-shrink:0}
+  .day-date{font-size:.72rem; text-transform:uppercase; letter-spacing:1px; opacity:.6; font-weight:bold}
+  .day-title{font-size:1.15rem; font-weight:bold}
+  .day-tag{margin-left:auto; font-size:.7rem; padding:4px 10px; border-radius:20px; background:var(--sand); white-space:nowrap}
+  .chev{transition:transform .3s; opacity:.5; margin-left:8px}
+  .day-card.open .chev{transform:rotate(90deg)}
+  .day-body{max-height:0; overflow:hidden; transition:max-height .4s ease; padding:0 18px}
+  .day-card.open .day-body{max-height:3000px; padding-bottom:18px}
+  .day-body p{margin-bottom:8px}
+  .day-body ul{margin:6px 0 6px 22px}
+  .day-body li{margin-bottom:4px}
+  .kid-tip{background:var(--sand); border-radius:12px; padding:10px 14px; font-size:.9rem; margin-top:10px}
+  .kid-tip b{color:var(--coral)}
+  .maplink{display:inline-block; margin-top:8px; font-size:.82rem; color:var(--deep); text-decoration:none; font-weight:bold; border:2px solid var(--sea); padding:5px 12px; border-radius:20px}
+  .maplink:hover{background:var(--sea); color:#fff}
+
+  /* ---------- CHECKLISTS ---------- */
+  .card{background:#fff; border-radius:20px; box-shadow:var(--shadow); padding:20px; margin-bottom:20px}
+  .checkrow{display:flex; align-items:center; gap:12px; padding:9px 6px; border-radius:10px; cursor:pointer; transition:background .15s}
+  .checkrow:hover{background:#f3faf6}
+  .checkrow input{appearance:none; width:24px; height:24px; border:2.5px solid var(--sea); border-radius:7px; cursor:pointer; flex-shrink:0; position:relative; transition:background .2s}
+  .checkrow input:checked{background:var(--leaf); border-color:var(--leaf)}
+  .checkrow input:checked::after{content:'✓'; color:#fff; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:14px}
+  .checkrow span{transition:opacity .2s}
+  .checkrow input:checked + span{text-decoration:line-through; opacity:.5}
+  .col2{columns:2; column-gap:24px}
+  @media(max-width:640px){.col2{columns:1}}
+  .progress-wrap{background:#e6f2ec; border-radius:30px; height:16px; overflow:hidden; margin:6px 0 16px}
+  .progress-bar{height:100%; width:0; background:linear-gradient(90deg,var(--sun),var(--leaf)); transition:width .4s; border-radius:30px}
+  .sub-h{font-weight:bold; color:var(--deep); margin:14px 0 6px; font-size:1.05rem}
+  .reset-btn{background:none; border:2px solid #ddd; color:#999; border-radius:20px; padding:5px 14px; font:inherit; font-size:.8rem; cursor:pointer; float:right}
+  .reset-btn:hover{border-color:var(--coral); color:var(--coral)}
+
+  /* daily checklist day selector */
+  .day-pills{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px}
+  .day-pill{border:none; cursor:pointer; font:inherit; font-weight:bold; font-size:.8rem; padding:8px 14px; border-radius:20px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.08); color:var(--deep)}
+  .day-pill.active{background:var(--deep); color:#fff}
+
+  /* ---------- INFO GRID ---------- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px}
+  .info-card{background:#fff; border-radius:18px; box-shadow:var(--shadow); padding:18px; border-top:6px solid var(--sun)}
+  .info-card h3{font-size:1.05rem; margin-bottom:8px; display:flex; align-items:center; gap:8px}
+  .info-card p, .info-card li{font-size:.9rem}
+  .info-card ul{margin-left:18px; margin-top:4px}
+  .stay-card{border-top-color:var(--grape)}
+  .stay-card.park{border-top-color:var(--leaf)}
+  .big-num{font-size:1.4rem; font-weight:bold; color:var(--deep)}
+
+  /* games list */
+  .game{background:var(--sky); border-radius:14px; padding:12px 16px; margin-bottom:10px}
+  .game b{color:var(--deep)}
+  .fun-btn{color:#fff; border:none; padding:12px 18px; font:inherit; font-weight:bold; font-size:.98rem; border-radius:30px; cursor:pointer; box-shadow:var(--shadow)}
+
+  /* ---------- MOBILE ---------- */
+  @media(max-width:640px){
+    nav{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; padding:10px 12px; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+    nav::-webkit-scrollbar{display:none}
+    .tab-btn{flex-shrink:0; font-size:.85rem; padding:9px 14px}
+    #countdown{margin:-40px 12px 0; gap:8px; padding:14px}
+    .cd-box{min-width:68px; padding:10px 12px; flex:1}
+    .cd-num{font-size:1.6rem}
+    .day-head{gap:10px; padding:14px}
+    .day-tag{font-size:.62rem; padding:3px 8px}
+    .card{padding:16px}
+  }
+
+  footer{text-align:center; padding:30px 16px; opacity:.6; font-size:.85rem}
+  .emoji-rain{position:fixed; top:-40px; font-size:1.6rem; pointer-events:none; z-index:999; animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg); opacity:0}}
+  .print-btn{background:var(--coral); border:2px solid var(--coral); color:#fff; border-radius:20px; padding:5px 14px; font:inherit; font-size:.8rem; cursor:pointer; float:right; margin-right:8px}
+  .print-btn:hover{background:#e85555; border-color:#e85555}
+
+  /* ---------- PRINT: ONE SECTION ONLY ---------- */
+  @media print{
+    header, nav, footer, #countdown, .wave, .sun-badge, .other-trip, .emoji-rain,
+    .reset-btn, .print-btn, .progress-wrap, .day-pills, .panel .intro{display:none !important}
+    body{background:#fff !important; padding:0 !important; line-height:1.35}
+    main{max-width:none}
+    main .panel{display:none !important}
+    body:not([data-print]) main .panel.active,
+    body[data-print="ispy"] #ispy,
+    body[data-print="packing"] #packing,
+    body[data-print="daily"] #daily{display:block !important; animation:none}
+    .panel .card{box-shadow:none !important; border:2px solid #000; border-radius:12px; padding:14px 18px !important; margin:0 !important}
+    .panel .section{color:#000; font-size:1.4rem; margin-bottom:10px}
+    .panel .sub-h{color:#000; break-inside:avoid; border-bottom:1.5px solid #000; padding-bottom:2px}
+    .col2{columns:2; column-gap:28px}
+    .checkrow{break-inside:avoid; padding:4px 2px; cursor:default}
+    .checkrow:hover{background:transparent}
+    .checkrow input{-webkit-appearance:none; appearance:none; width:15px; height:15px; border:2px solid #000 !important; border-radius:3px; background:#fff !important}
+    .checkrow input:checked{background:#fff !important; border-color:#000 !important}
+    .checkrow input:checked::after{color:#000 !important; font-size:12px}
+    .checkrow input:checked + span{text-decoration:none; opacity:1}
+    .checkrow span{color:#000; opacity:1}
+    @page{margin:1.4cm}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="floaty" style="left:8%; top:30%">🎄</span>
+  <span class="floaty" style="right:10%; top:24%; animation-delay:1s">🐠</span>
+  <span class="floaty" style="left:18%; bottom:30%; animation-delay:2s">🧱</span>
+  <span class="floaty" style="right:20%; bottom:28%; animation-delay:1.5s">🏰</span>
+  <h1>Our Birmingham Christmas Weekend 🎄</h1>
+  <p>SEA LIFE &bull; LEGOLAND Discovery Centre &bull; Christmas Market &bull; Warwick Castle</p>
+  <div class="sun-badge">👨‍👩‍👧‍👦 Festive city break · Fri 11 – Sun 13 December</div>
+  <br><a class="other-trip" href="index.html">🏖️ Cornwall &amp; Somerset trip page →</a><a class="other-trip" href="york.html">🚂 York &amp; Moors page →</a>
+  <svg class="wave" viewBox="0 0 1440 50" preserveAspectRatio="none"><path fill="#fffdf7" d="M0,25 C240,55 480,5 720,25 C960,45 1200,5 1440,25 L1440,50 L0,50 Z"></path></svg>
+</header>
+
+<div id="countdown">
+  <div class="cd-box"><span class="cd-num" id="cd-days">–</span><span class="cd-lbl">Days</span></div>
+  <div class="cd-box"><span class="cd-num" id="cd-hrs">–</span><span class="cd-lbl">Hours</span></div>
+  <div class="cd-box"><span class="cd-num" id="cd-min">–</span><span class="cd-lbl">Minutes</span></div>
+  <div class="cd-box" style="background:var(--sky)"><span class="cd-num" id="cd-sleeps" style="color:var(--deep)">–</span><span class="cd-lbl">Sleeps! 😴</span></div>
+</div>
+
+<nav>
+  <button class="tab-btn active" data-tab="itinerary">🗺️ Itinerary</button>
+  <button class="tab-btn" data-tab="daily">✅ Daily Checklist</button>
+  <button class="tab-btn" data-tab="packing">🎒 Packing</button>
+  <button class="tab-btn" data-tab="ispy">👀 I Spy</button>
+  <button class="tab-btn" data-tab="stays">🏠 Where We Stay</button>
+  <button class="tab-btn" data-tab="fun">🎲 Car Fun</button>
+  <button class="tab-btn" data-tab="info">ℹ️ Handy Info</button>
+</nav>
+
+<main>
+
+<!-- ====================== ITINERARY ====================== -->
+<section class="panel active" id="itinerary">
+  <h2 class="section">🗺️ The Plan <span class="pill">2 nights</span></h2>
+  <p style="margin-bottom:16px">Tap any day to open it up. Sharks, LEGO, twinkly lights and a castle. A very merry weekend! 🎅</p>
+
+  <!-- FRIDAY -->
+  <div class="day-card travel open">
+    <div class="day-head">
+      <span class="day-emoji">🚗</span>
+      <div><div class="day-date">Friday 11 December</div><div class="day-title">Swimming → School pick-up → Drive to Birmingham</div></div>
+      <span class="day-tag">Travel day</span><span class="chev">▶</span>
+    </div>
+    <div class="day-body">
+      <div class="sub-h">🏊 11:45am: Fi's swimming</div>
+      <p>Pack the car before or after swimming so it's ready to go straight from school. Hair dried properly before heading out into the cold! 🥶</p>
+      <div class="sub-h">🎒 3:30pm: Pick Z up from school</div>
+      <p>Straight from the school gate into the car and onto the road. Car bag within reach, with snacks, water, wipes and comfort toys.</p>
+      <div class="sub-h">🍝 Drive to Birmingham, with pasta tea in the car</div>
+      <ul>
+        <li>🛣️ About <b>1¾–2 hrs</b> from home (LU7 3JN). Friday rush hour on the M1/M6 can add more, so check the traffic before leaving</li>
+        <li>🍝 Pasta tea in <b>food flasks</b>: cook it at lunchtime, pop it in hot flasks, and eat on the move or at a services stop</li>
+        <li>🍴 Pack forks, bibs, kitchen roll and a bin bag</li>
+      </ul>
+      <div class="sub-h">🅿️ Park &amp; check in, around 6pm</div>
+      <ul>
+        <li>🏨 <b>aparthotel Birmingham</b>, St Chad's Queensway, <b>B4 6HY</b> (near Snow Hill station)</li>
+        <li>🚦 The hotel has a <b>10-minute drop-off point</b>: unload bags and kids first, then go and park</li>
+        <li>🅿️ Park at <b>B4 Car Park</b>, 4 John Feeney Arcade, Weaman Street, <b>B4 6DG</b>. The hotel has a parking deal there, and it's just round the corner</li>
+        <li>🚗 The car stays there <b>all weekend</b> until we leave on Sunday</li>
+        <li>🛏️ Check-in is from 3pm (24-hour concierge), so arriving around 6pm is fine</li>
+      </ul>
+      <div class="kid-tip"><b>Tip:</b> Put PJs and toothbrushes in one easy-to-grab bag. After a school day and a long drive the kids will be ready for bed as soon as you're in.</div>
+      <a class="maplink" target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;destination=aparthotel+Birmingham+St+Chads+Queensway+B4+6HY">🧭 Directions to the aparthotel (B4 6HY)</a>
+      <a class="maplink" target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;destination=B4+Car+Park+Weaman+Street+Birmingham+B4+6DG">🧭 Directions to B4 Car Park (B4 6DG)</a>
+      <a class="maplink" target="_blank" href="https://www.aparthotelbirmingham.co.uk/">🏨 aparthotel website</a>
+    </div>
+  </div>
+
+  <!-- SATURDAY -->
+  <div class="day-card city">
+    <div class="day-head">
+      <span class="day-emoji">🐠</span>
+      <div><div class="day-date">Saturday 12 December</div><div class="day-title">SEA LIFE → LEGOLAND → Christmas Market</div></div>
+      <span class="day-tag">Big city day</span><span class="chev">▶</span>
+    </div>
+    <div class="day-body">
+      <div class="sub-h">🥐 Breakfast somewhere</div>
+      <p>Breakfast in the apartment kitchen, or the hotel's on-site shop, or out for breakfast on the way. Leave the car parked all day.</p>
+      <div class="sub-h">🚋 Getting across town</div>
+      <ul>
+        <li>🚋 The <b>tram</b> runs straight from <b>St Chads</b> (about 5 min walk from the hotel) to <b>Brindleyplace</b>, roughly 10 minutes. The kids will love it!</li>
+        <li>🚶 Or walk it, about 25–30 min. That's a long way for little legs in the cold</li>
+      </ul>
+      <div class="sub-h">🦈 10:00am: National SEA LIFE Centre</div>
+      <ul>
+        <li>📍 The Water's Edge, Brindleyplace, <b>B1 2HL</b></li>
+        <li>🎟️ <b>Book a timed slot online.</b> It's cheaper than paying on the door. Look for a <b>SEA LIFE + LEGOLAND combo ticket</b> (both are Merlin)</li>
+        <li>🐢 Sea turtles, sharks, otters and a 360° ocean tunnel. Allow about 2 hrs</li>
+      </ul>
+      <div class="sub-h">🥪 Lunch: packed lunch</div>
+      <ul>
+        <li>Find a bench by the canal at Brindleyplace if it's dry, or somewhere warm nearby if not</li>
+        <li>Hot drinks in a flask make a cold picnic much nicer ☕</li>
+      </ul>
+      <div class="sub-h">🧱 1:00pm: LEGOLAND Discovery Centre</div>
+      <ul>
+        <li>📍 Arena Birmingham, King Edwards Road, <b>B1 2AA</b>, only about 2 min walk from SEA LIFE</li>
+        <li>🎟️ Book a timed entry online</li>
+        <li>🏗️ Made for ages 3–10, so it's spot on: 4D cinema, Kingdom Quest ride, Miniland and loads of building</li>
+      </ul>
+      <div class="sub-h">🎄 3:00pm: Walk to the Christmas Markets</div>
+      <ul>
+        <li>🚶 About 15 min walk via Broad Street → <b>Centenary Square</b> (big wheel &amp; ice rink 🎡⛸️) → Victoria Square &amp; New Street</li>
+        <li>🌇 It gets dark around 4pm, so the lights will be on by the time we're browsing ✨</li>
+        <li>🕘 Frankfurt Christmas Market opens <b>Sat 10am–9:30pm</b> (runs until 24 Dec)</li>
+      </ul>
+      <div class="sub-h">🌭 Tea at the market?</div>
+      <ul>
+        <li>Bratwurst, pretzels, crêpes and hot chocolate. Easy kid-friendly tea 🥨</li>
+        <li>No seats? Grab it to go and walk or tram back to the hotel (about 10–15 min from Victoria Square)</li>
+      </ul>
+      <div class="kid-tip"><b>Tip:</b> The market is <b>packed on a Saturday evening</b>. Hold hands, use the carrier rather than the buggy, and write a phone number on each kid's arm or a wristband. Agree a meeting spot, such as the big Christmas tree, just in case.</div>
+      <a class="maplink" target="_blank" href="https://www.visitsealife.com/birmingham/">🎟️ SEA LIFE tickets</a>
+      <a class="maplink" target="_blank" href="https://www.legolanddiscoverycentre.com/birmingham/">🎟️ LEGOLAND tickets</a>
+      <a class="maplink" target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;destination=National+SEA+LIFE+Centre+Birmingham+B1+2HL&amp;travelmode=transit">🧭 Hotel → SEA LIFE (tram)</a>
+      <a class="maplink" target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;origin=LEGOLAND+Discovery+Centre+Birmingham&amp;destination=Victoria+Square+Birmingham&amp;travelmode=walking">🧭 Walk: LEGOLAND → Christmas Market</a>
+    </div>
+  </div>
+
+  <!-- SUNDAY -->
+  <div class="day-card castle">
+    <div class="day-head">
+      <span class="day-emoji">🏰</span>
+      <div><div class="day-date">Sunday 13 December</div><div class="day-title">Pastries → Check out → Warwick Castle → Home</div></div>
+      <span class="day-tag">Last day</span><span class="chev">▶</span>
+    </div>
+    <div class="day-body">
+      <div class="sub-h">🥐 Breakfast: pastries</div>
+      <p>Pastries in the apartment. Grab them from the on-site shop or pick some up on Saturday evening.</p>
+      <div class="sub-h">🧳 Check out (by 11am at the latest)</div>
+      <ul>
+        <li>To be at Warwick Castle for opening at 10am, <b>check out and leave about 9:15am</b></li>
+        <li>🅿️ Walk round to <b>B4 Car Park</b> (Weaman St) to pick up the car. Use the hotel drop-off point to load the bags if that's easier</li>
+        <li>Do a final sweep for teddies, Tonies and chargers</li>
+      </ul>
+      <div class="sub-h">🏰 10:00am: Warwick Castle</div>
+      <ul>
+        <li>🚗 About 40 min drive from central Birmingham (M42 / M40)</li>
+        <li>🎄 <b>Christmas at the Castle</b> is on (daytime 10am–4pm). <b>Pre-book tickets</b> online</li>
+        <li>🐦 Ramparts, towers, the dungeon and the big trebuchet. Little legs will need breaks!</li>
+        <li>🅿️ Castle car parks are signed as you come into Warwick (paid, so check whether to pre-book)</li>
+      </ul>
+      <div class="sub-h">🍔 McDonald's on the way home</div>
+      <p>Then home to LU7 3JN, about 1¼–1½ hrs from Warwick. A Happy Meal and maybe a nap 💤</p>
+      <div class="kid-tip"><b>Tip:</b> Castles are cold and windy in December. Hats, gloves and an extra layer, and keep a flask of something warm in the car.</div>
+      <a class="maplink" target="_blank" href="https://www.warwick-castle.com/">🎟️ Warwick Castle tickets</a>
+      <a class="maplink" target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;destination=Warwick+Castle+car+park">🧭 Directions to Warwick Castle</a>
+      <a class="maplink" target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;destination=LU7+3JN">🧭 Directions home (LU7 3JN)</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== DAILY CHECKLIST ====================== -->
+<section class="panel" id="daily">
+  <h2 class="section">✅ Daily Checklist <button class="reset-btn" onclick="resetGroup('bdaily')">↺ Reset day</button><button class="print-btn" onclick="printSection('daily')">🖨️ Print</button></h2>
+  <p class="intro" style="margin-bottom:14px">A quick check before heading out each day. Pick a day; ticks save automatically. 💾</p>
+  <div class="day-pills" id="dayPills"></div>
+  <div class="card">
+    <div class="progress-wrap"><div class="progress-bar" id="dailyProg"></div></div>
+    <div id="dailyList"></div>
+  </div>
+</section>
+
+<!-- ====================== PACKING ====================== -->
+<section class="panel" id="packing">
+  <h2 class="section">🎒 Packing List <button class="reset-btn" onclick="resetGroup('bpack')">↺ Reset all</button><button class="print-btn" onclick="printSection('packing')">🖨️ Print</button></h2>
+  <div class="card">
+    <div class="progress-wrap"><div class="progress-bar" id="packProg"></div></div>
+    <div id="packList"></div>
+  </div>
+</section>
+
+<!-- ====================== I SPY ====================== -->
+<section class="panel" id="ispy">
+  <h2 class="section">👀 Travel I Spy <button class="reset-btn" onclick="resetGroup('bspy')">↺ Reset all</button><button class="print-btn" onclick="printSection('ispy')">🖨️ Print</button></h2>
+  <p class="intro" style="margin-bottom:14px">Keep little eyes peeled! Tick off each one you spot. Ticks save automatically, or hit <strong>🖨️ Print</strong> for a paper sheet. 💾</p>
+  <div class="card">
+    <div class="progress-wrap"><div class="progress-bar" id="spyProg"></div></div>
+    <div id="spyList"></div>
+  </div>
+</section>
+
+<!-- ====================== STAYS ====================== -->
+<section class="panel" id="stays">
+  <h2 class="section">🏠 Where We're Staying</h2>
+  <div class="grid">
+    <div class="info-card stay-card">
+      <h3>🏨 aparthotel Birmingham</h3>
+      <p><b>Nights 1–2</b> (Fri 11 → Sun 13 December)</p>
+      <p>Check-in from <span class="big-num">3pm</span> · Check-out <span class="big-num">11am</span></p>
+      <ul>
+        <li>📍 St Chad's Queensway, Birmingham <b>B4 6HY</b></li>
+        <li>🚉 Near Snow Hill station · 🚋 about 5 min walk to St Chads tram stop</li>
+        <li>🍳 Fully equipped kitchen, so breakfasts &amp; pastries in the apartment</li>
+        <li>🛎️ 24-hour concierge, on-site shop &amp; takeaway, luggage lockers</li>
+        <li>📝 Add apartment number &amp; booking reference here</li>
+      </ul>
+      <a class="maplink" target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;destination=aparthotel+Birmingham+St+Chads+Queensway+B4+6HY">🧭 Directions to the hotel</a>
+      <a class="maplink" target="_blank" href="https://www.aparthotelbirmingham.co.uk/">🏨 Website</a>
+    </div>
+    <div class="info-card stay-card park">
+      <h3>🅿️ Parking</h3>
+      <p><b>No on-site parking</b></p>
+      <ul>
+        <li>🚦 10-minute drop-off point at the hotel for unloading</li>
+        <li>🅿️ <b>B4 Car Park</b>, 4 John Feeney Arcade, Weaman Street, <b>B4 6DG</b></li>
+        <li>💷 The hotel has a parking deal here. Check how to claim it (e.g. validate the ticket at reception)</li>
+        <li>🚗 The car stays here <b>all weekend</b>, Friday evening to Sunday morning. On Saturday it's tram and walking only!</li>
+      </ul>
+      <a class="maplink" target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;destination=B4+Car+Park+Weaman+Street+Birmingham+B4+6DG">🧭 Directions to B4 Car Park</a>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <div class="sub-h">📋 Booking notes</div>
+    <p style="font-size:.9rem">Keep the booking confirmation handy. Check whether a <b>travel cot / high chair</b> is available, or bring your own. Check how the B4 Car Park deal works (pre-book? ticket stamped at reception?) so there's no faffing about in the dark with tired kids.</p>
+  </div>
+</section>
+
+<!-- ====================== CAR FUN ====================== -->
+<section class="panel" id="fun">
+  <h2 class="section">🎲 Car Journey Fun <span class="pill">for ages 3 &amp; 5</span></h2>
+  <p style="margin-bottom:14px">Two hours to Birmingham after a school day. Games, ideas and a boredom-buster button! 🚗</p>
+  <div class="card" style="text-align:center; background:linear-gradient(135deg,var(--sky),#fff)">
+    <p style="font-size:1.1rem; margin-bottom:12px">Stuck for ideas? Tap for a random game!</p>
+    <button onclick="randomGame()" style="background:var(--coral); color:#fff; border:none; padding:14px 26px; font:inherit; font-weight:bold; font-size:1.05rem; border-radius:30px; cursor:pointer; box-shadow:var(--shadow)">🎲 Surprise us!</button>
+    <p id="gameOut" style="margin-top:16px; font-size:1.15rem; font-weight:bold; color:var(--deep); min-height:28px"></p>
+  </div>
+  <div class="card" style="text-align:center">
+    <div class="sub-h" style="text-align:left">📣 Game machines <span class="pill">parent reads out</span></div>
+    <p style="font-size:.95rem; margin-bottom:12px">Phone stays up front. Tap a button, then read it to the back seats! 📱➡️🗣️</p>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap">
+      <button class="fun-btn" style="background:var(--grape)" onclick="wouldYouRather()">🤔 Would you rather…</button>
+      <button class="fun-btn" style="background:var(--leaf)" onclick="storyStarter()">📖 Story starter</button>
+      <button class="fun-btn" style="background:var(--coral)" onclick="wiggleBreak()">🤸 Wiggle break</button>
+    </div>
+    <p id="machineOut" style="margin-top:16px; font-size:1.1rem; font-weight:bold; color:var(--deep); min-height:28px"></p>
+  </div>
+  <div class="card">
+    <div class="sub-h">🎮 Toddler-friendly games</div>
+    <div class="game"><b>Christmas lights count</b>: after dark, count houses with lights. Who spots the most? 🎄</div>
+    <div class="game"><b>I Spy (colours)</b>: for the 3 yr old, use colours not letters: "I spy something… red!" 🔴</div>
+    <div class="game"><b>Spot it!</b>: first to see a lorry / bus / Christmas tree wins a point 🚚</div>
+    <div class="game"><b>Sea creature sounds</b>: what noise does a shark make? An octopus? Get silly! 🐙</div>
+    <div class="game"><b>Christmas sing-along</b>: Jingle Bells, Rudolph, Frosty. Loud and proud 🎵</div>
+    <div class="game"><b>What will we build?</b>: everyone describes the LEGO thing they'll make tomorrow 🧱</div>
+    <div class="game"><b>Guess the animal</b>: give 3 clues: "I'm big, I'm grey, I have a long trunk…" 🐘</div>
+    <div class="game"><b>Copy the clap</b>: clap a little rhythm and the kids echo it back 👏</div>
+    <div class="game"><b>Audiobooks</b>: The Snowman, Stick Man and Room on the Broom are car gold 🎧</div>
+    <div class="game"><b>Snack countdown</b>: "a treat when we see the big city lights!" ✨</div>
+  </div>
+</section>
+
+<!-- ====================== INFO ====================== -->
+<section class="panel" id="info">
+  <h2 class="section">ℹ️ Handy Info</h2>
+  <div class="grid">
+    <div class="info-card">
+      <h3>🎄 Christmas Market</h3>
+      <ul>
+        <li>📍 Victoria Square &amp; New Street</li>
+        <li>🕘 Fri 11am–9:30pm · Sat 10am–9:30pm · Sun 10am–9pm</li>
+        <li>🎡 Big wheel &amp; ice rink in Centenary Square</li>
+        <li>☕ Mugs carry a deposit. Bring one home as a souvenir or hand it back</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>📞 Emergency</h3>
+      <ul>
+        <li>Emergency: <b>999</b></li>
+        <li>Non-urgent NHS: <b>111</b></li>
+        <li>Kids' A&amp;E: <b>Birmingham Children's Hospital</b>, Steelhouse Lane B4 6NH, very close to the hotel</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🚗 Driving</h3>
+      <ul>
+        <li>Home → Birmingham: ~1¾–2 hrs (more on a Friday!)</li>
+        <li>Saturday: no driving. Tram &amp; walking 🚋</li>
+        <li>Birmingham → Warwick Castle: ~40 min</li>
+        <li>Warwick → home: ~1¼–1½ hrs</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🎟️ Book ahead</h3>
+      <ul>
+        <li>SEA LIFE: 10am slot (look for a combo ticket)</li>
+        <li>LEGOLAND Discovery Centre: 1pm slot</li>
+        <li>Warwick Castle: Sunday, pre-booked tickets needed</li>
+        <li>B4 Car Park: check how the hotel deal works</li>
+        <li>Christmas Market: free, just turn up!</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>🌦️ Weather plan</h3>
+      <ul>
+        <li>December: cold, dark by 4pm, likely rain</li>
+        <li>SEA LIFE &amp; LEGOLAND are all indoors 👍</li>
+        <li>Wet Saturday lunch? Eat somewhere indoors rather than by the canal</li>
+        <li>Warwick Castle is mostly outdoors, so waterproofs on</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>💷 Budget jar</h3>
+      <ul>
+        <li>SEA LIFE + LEGOLAND tickets</li>
+        <li>Warwick Castle tickets</li>
+        <li>Parking: B4 Car Park (hotel deal, 2 nights) + Warwick</li>
+        <li>Tram fares (Saturday)</li>
+        <li>Market tea, hot chocs &amp; treats 🥨</li>
+        <li>McDonald's on the way home 🍔</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>Made with 🎄 &amp; 🧱 for a festive Birmingham weekend · Have the best time! 💛</footer>
+
+<script>
+/* ---------- TABS ---------- */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:document.querySelector('nav').offsetTop-10,behavior:'smooth'});
+  });
+});
+
+/* ---------- PRINT A SINGLE SECTION ---------- */
+function printSection(id){
+  document.body.setAttribute('data-print',id);
+  window.print();
+}
+window.addEventListener('afterprint',()=>document.body.removeAttribute('data-print'));
+
+/* ---------- ITINERARY ACCORDION ---------- */
+document.querySelectorAll('.day-head').forEach(h=>{
+  h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));
+});
+
+/* ---------- COUNTDOWN ---------- */
+/* Trip start: Friday 11 December, 3:30pm school pick-up. */
+const TRIP = new Date('2026-12-11T15:30:00');
+function tick(){
+  const now=new Date(), d=TRIP-now;
+  if(d<=0){document.getElementById('cd-days').textContent='🎉';return;}
+  const days=Math.floor(d/86400000),
+        hrs=Math.floor(d%86400000/3600000),
+        min=Math.floor(d%3600000/60000);
+  document.getElementById('cd-days').textContent=days;
+  document.getElementById('cd-hrs').textContent=hrs;
+  document.getElementById('cd-min').textContent=min;
+  document.getElementById('cd-sleeps').textContent=Math.ceil(d/86400000);
+}
+tick(); setInterval(tick,30000);
+
+/* ---------- PACKING LIST (winter city break edition) ---------- */
+const packing={
+  "👕 Clothes":["Outfits ×3 per kid + spares","Warm jumpers & layers","Winter coats ×4","Hats, gloves & scarves 🧤","Waterproofs","PJs & spare socks","Comfy walking shoes / boots","Christmas jumpers for the market! 🎄"],
+  "🧴 Kids essentials":["Wipes","Calpol & any meds","Comfort toys / blankies","Tonies & Toniebox","Night light","Lip balm & moisturiser (cold wind!)"],
+  "🏊 Friday swimming":["Fi's swimming kit","Towel & hairdryer time before leaving","Wet bag for the costume"],
+  "🍝 Food & flasks":["Pasta tea in food flasks (Fri)","Forks, bibs & kitchen roll","Packed lunch for Saturday 🥪","Hot drinks flask","Snacks & water bottles","Breakfast bits for the apartment"],
+  "🧸 Toys & activities":["Sticker books & colouring","Car toys & activity bags","Tablets charged for the drive","Headphones"],
+  "🚗 Car & travel":["Phone chargers / cables","Power bank for Saturday","Sick bags & wipes","First aid kit","Back carrier (better than buggy in crowds)","Wristbands with phone number"],
+  "📄 Documents & money":["Hotel booking confirmation","B4 Car Park / hotel parking deal details","SEA LIFE tickets","LEGOLAND tickets","Warwick Castle tickets","Bank cards & some cash for the market"]
+};
+buildList('packList', packing, 'bpack', 'packProg');
+
+/* ---------- I SPY ---------- */
+const ispy={
+  "🚗 On the motorway":["A big lorry 🚚","A bus 🚌","A motorbike 🏍️","A bridge 🌉","Orange cones 🚧","A car like ours 🚗","A police car 🚓","A digger 🏗️"],
+  "🎄 Christmassy things":["A Christmas tree 🎄","Twinkly lights ✨","A Santa 🎅","A snowman 🛷","A reindeer 🦌","A wreath on a door 🚪","A star ⭐","A present 🎁"],
+  "🏙️ In the city":["A tram 🚋","A canal boat 🛶","A really tall building 🏢","A big wheel 🎡","Ice skaters ⛸️","A train 🚆","A postbox 📮","A street performer 🎭"],
+  "🐠 Under the sea":["A shark 🦈","A turtle 🐢","An otter 🦦","A starfish ⭐","A jellyfish 🪼","An octopus 🐙","A crab 🦀","A seahorse 🐴"],
+  "🏰 At the castle":["A tower 🏰","A knight ⚔️","A flag 🚩","A big catapult 🎯","A bird of prey 🦅","A drawbridge 🌉","A peacock 🦚","A crown 👑"]
+};
+buildList('spyList', ispy, 'bspy', 'spyProg');
+
+/* ---------- DAILY CHECKLIST ---------- */
+const dailyCommon=["Coats, hats & gloves on 🧤","Water bottles filled","Snacks packed 🍎","Wipes & spare clothes","Phones charged","Check today's weather","Wallet, keys, tickets"];
+const days=[
+  {k:"fri",label:"Fri · Travel",extra:["Fi's swimming 11:45 🏊","Car packed before school run","Pasta cooked & in flasks 🍝","Z picked up 3:30","Hotel in sat nav (B4 6HY) for drop-off","B4 Car Park next (B4 6DG)","Check traffic before leaving","Parking deal details to hand","PJ bag on top for bedtime"]},
+  {k:"sat",label:"Sat · City day",extra:["Breakfast 🥐","SEA LIFE tickets on phone (10am)","LEGOLAND tickets on phone (1pm)","Packed lunch made 🥪","Hot drinks flask","Tram fare / contactless card 🚋","Phone numbers on kids' wristbands","Carrier for the market crowds","Agree a meeting spot at the market"]},
+  {k:"sun",label:"Sun · Castle & home",extra:["Pastries for breakfast 🥐","Apartment sweep for teddies & chargers!","Check out & collect car from B4 Car Park ~9:15","Warwick Castle tickets ready","Warm layers for the castle walls","McDonald's on the way home 🍔"]}
+];
+let curDay=days[0].k;
+const pills=document.getElementById('dayPills');
+days.forEach(d=>{
+  const b=document.createElement('button');
+  b.className='day-pill'+(d.k===curDay?' active':'');
+  b.textContent=d.label;
+  b.onclick=()=>{curDay=d.k;document.querySelectorAll('.day-pill').forEach(p=>p.classList.remove('active'));b.classList.add('active');renderDaily();};
+  pills.appendChild(b);
+});
+function renderDaily(){
+  const day=days.find(d=>d.k===curDay);
+  const items=[...day.extra,...dailyCommon];
+  const list=document.getElementById('dailyList');
+  list.innerHTML='';
+  items.forEach((txt,i)=>{
+    const id='bdaily_'+curDay+'_'+i;
+    list.appendChild(makeRow(id,txt,'dailyProg'));
+  });
+  updateProg('dailyList','dailyProg');
+}
+
+/* ---------- SHARED CHECKBOX HELPERS ---------- */
+function makeRow(id,txt,progId){
+  const row=document.createElement('label');
+  row.className='checkrow';
+  const cb=document.createElement('input');
+  cb.type='checkbox'; cb.id=id;
+  cb.checked=localStorage.getItem(id)==='1';
+  cb.addEventListener('change',()=>{
+    localStorage.setItem(id,cb.checked?'1':'0');
+    updateProg(cb.closest('.card').querySelector('div[id$="List"]').id,progId);
+    if(cb.checked) sparkle();
+  });
+  const sp=document.createElement('span'); sp.textContent=txt;
+  row.appendChild(cb); row.appendChild(sp);
+  return row;
+}
+function buildList(containerId,data,prefix,progId){
+  const c=document.getElementById(containerId); let n=0;
+  for(const cat in data){
+    const h=document.createElement('div'); h.className='sub-h'; h.textContent=cat; c.appendChild(h);
+    const wrap=document.createElement('div'); wrap.className='col2';
+    data[cat].forEach(item=>{
+      wrap.appendChild(makeRow(prefix+'_'+(n++),item,progId));
+    });
+    c.appendChild(wrap);
+  }
+  updateProg(containerId,progId);
+}
+function updateProg(containerId,progId){
+  const boxes=document.getElementById(containerId).querySelectorAll('input[type=checkbox]');
+  const done=[...boxes].filter(b=>b.checked).length;
+  const pct=boxes.length?Math.round(done/boxes.length*100):0;
+  document.getElementById(progId).style.width=pct+'%';
+}
+function resetGroup(prefix){
+  if(!confirm('Clear these ticks?'))return;
+  /* the daily list only clears the day being shown */
+  const scope=prefix==='bdaily'?prefix+'_'+curDay+'_':prefix+'_';
+  Object.keys(localStorage).forEach(k=>{if(k.startsWith(scope))localStorage.removeItem(k);});
+  if(prefix==='bpack'){document.getElementById('packList').innerHTML='';buildList('packList',packing,'bpack','packProg');}
+  else if(prefix==='bspy'){document.getElementById('spyList').innerHTML='';buildList('spyList',ispy,'bspy','spyProg');}
+  else renderDaily();
+}
+renderDaily();
+
+/* ---------- CAR GAMES ---------- */
+const ideas=["I Spy with colours 🎨","Count the Christmas trees 🎄","Spot a house with twinkly lights ✨","Sing Jingle Bells 🔔","Count the bridges we go under 🌉","Spot a red car 🚗","Who can spot a lorry first? 🚚","Story time: make one up together 📖","Quiet game: who can be silent longest? 🤫","Find something that begins with S 🦈","Wave at a lorry driver 👋","Copy the clap: echo the rhythm 👏","Colour hunt: spot 5 blue things 🔵","Guess the sea creature from 3 clues 🐙","Wiggle break: shake like a jellyfish 🪼","What would you build with LEGO? 🧱","Spot a Santa 🎅"];
+function randomGame(){
+  const out=document.getElementById('gameOut');
+  out.textContent=ideas[Math.floor(Math.random()*ideas.length)];
+  out.style.animation='none'; void out.offsetWidth; out.style.animation='fade .4s';
+}
+
+/* game machines: parent reads these out loud */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const wyr=[
+  "have a tail like a monkey 🐒 or wings like a bird 🐦",
+  "eat jelly for breakfast 🍮 or ice cream for dinner 🍦",
+  "be as tiny as a mouse 🐭 or as big as a giant 🦣",
+  "live in a castle 🏰 or on a pirate ship 🏴‍☠️",
+  "have a pet dragon 🐉 or a pet unicorn 🦄",
+  "bounce like a kangaroo 🦘 or slither like a snake 🐍",
+  "have hair made of spaghetti 🍝 or a nose like an elephant 🐘",
+  "swim like a fish 🐟 or climb like a spider 🕷️",
+  "sleep in a bird's nest 🪺 or in a bat cave 🦇",
+  "drive a digger 🚜 or fly a rocket 🚀",
+  "have a puddle-jumping contest 💦 or a snowball fight ⛄",
+  "only ever whisper 🤫 or only ever SHOUT 📢"
+];
+const storyWho=["a sleepy dragon","a tiny pirate","a dancing cow","a cheeky seagull","a brave princess","a wobbly robot","a magic ice-cream van","a very hungry crab"];
+const storyWhere=["on the beach","in a sandcastle","up a big mountain","under the sea","on a big red bus","at the zoo","in a cosy cave","on a fishing boat"];
+const storyTwist=["who lost their shoe","who found a magic shell","who could only say 'moo'","who really wanted birthday cake","who was scared of puddles","who found a treasure map","whose tummy wouldn't stop rumbling","who couldn't stop giggling"];
+const wiggles=[
+  "Roar like a lion! 🦁","Wiggle your fingers like falling rain 🌧️","Puff your cheeks out like a blowfish 🐡",
+  "Stomp your feet quietly like a mouse… now BIG like an elephant! 🐘","Stretch up taaaall like a giraffe 🦒",
+  "Blink slowly like a sleepy owl 🦉","Make your silliest face 🤪","Pretend to munch a GIANT sandwich 🥪",
+  "Shake your hands like a wobbly jellyfish 🪼","Flap your arms like a seagull 🕊️",
+  "Pretend to row a boat — stroke, stroke, stroke! 🚣","Blow a big raspberry 😛"
+];
+function machineSay(t){
+  const out=document.getElementById('machineOut');
+  out.textContent=t;
+  out.style.animation='none'; void out.offsetWidth; out.style.animation='fade .4s';
+}
+function wouldYouRather(){machineSay("Would you rather… "+pick(wyr)+"?")}
+function storyStarter(){machineSay("Once upon a time there was "+pick(storyWho)+" "+pick(storyWhere)+" "+pick(storyTwist)+"… what happened next?")}
+function wiggleBreak(){machineSay(pick(wiggles))}
+
+/* ---------- SPARKLE ---------- */
+function sparkle(){
+  const e=['⭐','✨','🎉','🌟','💛'][Math.floor(Math.random()*5)];
+  const s=document.createElement('div');
+  s.className='emoji-rain'; s.textContent=e;
+  s.style.left=Math.random()*100+'vw';
+  s.style.animationDuration=(2+Math.random()*1.5)+'s';
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),3500);
+}
+</script>
+</body>
+</html>
