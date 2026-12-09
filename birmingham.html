@@ -160,9 +160,42 @@
   .print-btn{background:var(--coral); border:2px solid var(--coral); color:#fff; border-radius:20px; padding:5px 14px; font:inherit; font-size:.8rem; cursor:pointer; float:right; margin-right:8px}
   .print-btn:hover{background:#e85555; border-color:#e85555}
 
+
+  /* ---------- CHRISTMAS EXTRAS ---------- */
+  /* fairy lights strung across the top of the header */
+  .lights{position:absolute; top:0; left:0; right:0; height:46px; display:flex; justify-content:space-around; pointer-events:none;
+    background:radial-gradient(ellipse 60% 22px at 50% 0, transparent 96%, rgba(255,255,255,.55) 97%, transparent 100%) 0 0/80px 24px repeat-x}
+  .lights i{width:11px; height:18px; border-radius:50%; margin-top:14px; position:relative; animation:twinkle 1.6s ease-in-out infinite}
+  .lights i::before{content:''; position:absolute; top:-5px; left:2px; width:7px; height:6px; background:#2b3a33; border-radius:2px}
+  .lights i:nth-child(4n+1){background:#ffd23f; box-shadow:0 0 12px 3px rgba(255,210,63,.8)}
+  .lights i:nth-child(4n+2){background:#4cd964; box-shadow:0 0 12px 3px rgba(76,217,100,.8); animation-delay:.4s}
+  .lights i:nth-child(4n+3){background:#5ac8fa; box-shadow:0 0 12px 3px rgba(90,200,250,.8); animation-delay:.8s}
+  .lights i:nth-child(4n){background:#ff6b8a; box-shadow:0 0 12px 3px rgba(255,107,138,.8); animation-delay:1.2s}
+  @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35; box-shadow:none}}
+  /* falling snow over the whole page */
+  .snowflake{position:fixed; top:-20px; color:#a9cfe6; pointer-events:none; z-index:998; user-select:none;
+    text-shadow:0 0 4px rgba(120,170,200,.9); animation:snowfall linear infinite}
+  @keyframes snowfall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(30px,55vh) rotate(180deg)}100%{transform:translate(-10px,110vh) rotate(360deg)}}
+  /* candy-cane stripe under the nav */
+  nav{border-bottom:6px solid transparent; border-image:repeating-linear-gradient(45deg,#e5484d 0 12px,#fff 12px 24px) 6}
+  /* snowy caps on the day cards */
+  .day-card{position:relative; border-top:5px solid #fff; box-shadow:var(--shadow), inset 0 6px 0 #eef6f9}
+  .day-card.open .day-head{background:linear-gradient(180deg,#fbfdff,#fff)}
+  .booked{display:inline-block; background:var(--leaf); color:#fff; font-size:.72rem; font-weight:bold; padding:3px 10px; border-radius:20px; margin-left:8px; vertical-align:middle; letter-spacing:.3px}
+  .ticket-strip{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px}
+  .ticket{flex:1; min-width:180px; background:#fff; border-radius:14px; padding:12px 14px; box-shadow:var(--shadow); border:2px dashed var(--leaf); text-align:center}
+  .ticket b{display:block; color:var(--deep)}
+  .ticket span{font-size:.82rem; opacity:.75}
+  .xmas-box{background:linear-gradient(135deg,#e5484d,#b8323a) !important; color:#fff}
+  .xmas-box .cd-num{color:#fff !important}
+  .xmas-box .cd-lbl{opacity:.95}
+  h2.section::after{content:'🎄'; font-size:1rem; opacity:.8}
+  footer{font-size:.95rem}
+  @media (prefers-reduced-motion: reduce){.snowflake,.lights i,.floaty{animation:none !important}.snowflake{display:none}}
+
   /* ---------- PRINT: ONE SECTION ONLY ---------- */
   @media print{
-    header, nav, footer, #countdown, .wave, .sun-badge, .other-trip, .emoji-rain,
+    header, nav, footer, #countdown, .wave, .sun-badge, .other-trip, .emoji-rain, .snowflake, .ticket-strip,
     .reset-btn, .print-btn, .progress-wrap, .day-pills, .panel .intro{display:none !important}
     body{background:#fff !important; padding:0 !important; line-height:1.35}
     main{max-width:none}
@@ -189,13 +222,16 @@
 <body>
 
 <header>
-  <span class="floaty" style="left:8%; top:30%">🎄</span>
-  <span class="floaty" style="right:10%; top:24%; animation-delay:1s">🐠</span>
-  <span class="floaty" style="left:18%; bottom:30%; animation-delay:2s">🧱</span>
-  <span class="floaty" style="right:20%; bottom:28%; animation-delay:1.5s">🏰</span>
-  <h1>Our Birmingham Christmas Weekend 🎄</h1>
-  <p>SEA LIFE &bull; LEGOLAND Discovery Centre &bull; Christmas Market &bull; Warwick Castle</p>
-  <div class="sun-badge">👨‍👩‍👧‍👦 Festive city break · Fri 11 – Sun 13 December</div>
+  <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <span class="floaty" style="left:7%; top:34%">🎄</span>
+  <span class="floaty" style="right:9%; top:30%; animation-delay:1s">⛄</span>
+  <span class="floaty" style="left:16%; bottom:28%; animation-delay:2s">🎁</span>
+  <span class="floaty" style="right:18%; bottom:26%; animation-delay:1.5s">🦌</span>
+  <span class="floaty" style="left:30%; top:20%; animation-delay:.5s; font-size:1.5rem">❄️</span>
+  <span class="floaty" style="right:31%; top:18%; animation-delay:2.5s; font-size:1.5rem">🔔</span>
+  <h1>🎅 Our Birmingham Christmas Weekend 🎄</h1>
+  <p>🦈 SEA LIFE &bull; 🧱 LEGOLAND &bull; 🥨 Christmas Market &bull; 🏰 Warwick Castle</p>
+  <div class="sun-badge">✨ Festive family weekend · Fri 11 – Sun 13 December ✨</div>
   <br><a class="other-trip" href="index.html">🏖️ Cornwall &amp; Somerset trip page →</a><a class="other-trip" href="york.html">🚂 York &amp; Moors page →</a>
   <svg class="wave" viewBox="0 0 1440 50" preserveAspectRatio="none"><path fill="#fffdf7" d="M0,25 C240,55 480,5 720,25 C960,45 1200,5 1440,25 L1440,50 L0,50 Z"></path></svg>
 </header>
@@ -205,6 +241,7 @@
   <div class="cd-box"><span class="cd-num" id="cd-hrs">–</span><span class="cd-lbl">Hours</span></div>
   <div class="cd-box"><span class="cd-num" id="cd-min">–</span><span class="cd-lbl">Minutes</span></div>
   <div class="cd-box" style="background:var(--sky)"><span class="cd-num" id="cd-sleeps" style="color:var(--deep)">–</span><span class="cd-lbl">Sleeps! 😴</span></div>
+  <div class="cd-box xmas-box"><span class="cd-num" id="cd-xmas">–</span><span class="cd-lbl">Sleeps till Christmas 🎅</span></div>
 </div>
 
 <nav>
@@ -223,6 +260,11 @@
 <section class="panel active" id="itinerary">
   <h2 class="section">🗺️ The Plan <span class="pill">2 nights</span></h2>
   <p style="margin-bottom:16px">Tap any day to open it up. Sharks, LEGO, twinkly lights and a castle. A very merry weekend! 🎅</p>
+  <div class="ticket-strip">
+    <div class="ticket">🦈<b>SEA LIFE</b><span>Sat 12 Dec · 10:00</span><br><span class="booked">✅ Booked</span></div>
+    <div class="ticket">🧱<b>LEGOLAND Discovery Centre</b><span>Sat 12 Dec · 13:00</span><br><span class="booked">✅ Booked</span></div>
+    <div class="ticket">🏰<b>Warwick Castle</b><span>Sun 13 Dec · from 10:00</span><br><span class="booked">✅ Booked</span></div>
+  </div>
 
   <!-- FRIDAY -->
   <div class="day-card travel open">
@@ -272,10 +314,10 @@
         <li>🚋 The <b>tram</b> runs straight from <b>St Chads</b> (about 5 min walk from the hotel) to <b>Brindleyplace</b>, roughly 10 minutes. The kids will love it!</li>
         <li>🚶 Or walk it, about 25–30 min. That's a long way for little legs in the cold</li>
       </ul>
-      <div class="sub-h">🦈 10:00am: National SEA LIFE Centre</div>
+      <div class="sub-h">🦈 10:00am: National SEA LIFE Centre <span class="booked">✅ Booked</span></div>
       <ul>
         <li>📍 The Water's Edge, Brindleyplace, <b>B1 2HL</b></li>
-        <li>🎟️ <b>Book a timed slot online.</b> It's cheaper than paying on the door. Look for a <b>SEA LIFE + LEGOLAND combo ticket</b> (both are Merlin)</li>
+        <li>🎟️ <b>Tickets booked for 10:00</b>. Have them ready on the phone</li>
         <li>🐢 Sea turtles, sharks, otters and a 360° ocean tunnel. Allow about 2 hrs</li>
       </ul>
       <div class="sub-h">🥪 Lunch: packed lunch</div>
@@ -283,10 +325,10 @@
         <li>Find a bench by the canal at Brindleyplace if it's dry, or somewhere warm nearby if not</li>
         <li>Hot drinks in a flask make a cold picnic much nicer ☕</li>
       </ul>
-      <div class="sub-h">🧱 1:00pm: LEGOLAND Discovery Centre</div>
+      <div class="sub-h">🧱 1:00pm: LEGOLAND Discovery Centre <span class="booked">✅ Booked</span></div>
       <ul>
         <li>📍 Arena Birmingham, King Edwards Road, <b>B1 2AA</b>, only about 2 min walk from SEA LIFE</li>
-        <li>🎟️ Book a timed entry online</li>
+        <li>🎟️ <b>Tickets booked for 13:00</b></li>
         <li>🏗️ Made for ages 3–10, so it's spot on: 4D cinema, Kingdom Quest ride, Miniland and loads of building</li>
       </ul>
       <div class="sub-h">🎄 3:00pm: Walk to the Christmas Markets</div>
@@ -301,8 +343,8 @@
         <li>No seats? Grab it to go and walk or tram back to the hotel (about 10–15 min from Victoria Square)</li>
       </ul>
       <div class="kid-tip"><b>Tip:</b> The market is <b>packed on a Saturday evening</b>. Hold hands, use the carrier rather than the buggy, and write a phone number on each kid's arm or a wristband. Agree a meeting spot, such as the big Christmas tree, just in case.</div>
-      <a class="maplink" target="_blank" href="https://www.visitsealife.com/birmingham/">🎟️ SEA LIFE tickets</a>
-      <a class="maplink" target="_blank" href="https://www.legolanddiscoverycentre.com/birmingham/">🎟️ LEGOLAND tickets</a>
+      <a class="maplink" target="_blank" href="https://www.visitsealife.com/birmingham/">🦈 SEA LIFE website</a>
+      <a class="maplink" target="_blank" href="https://www.legolanddiscoverycentre.com/birmingham/">🧱 LEGOLAND website</a>
       <a class="maplink" target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;destination=National+SEA+LIFE+Centre+Birmingham+B1+2HL&amp;travelmode=transit">🧭 Hotel → SEA LIFE (tram)</a>
       <a class="maplink" target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;origin=LEGOLAND+Discovery+Centre+Birmingham&amp;destination=Victoria+Square+Birmingham&amp;travelmode=walking">🧭 Walk: LEGOLAND → Christmas Market</a>
     </div>
@@ -324,17 +366,18 @@
         <li>🅿️ Walk round to <b>B4 Car Park</b> (Weaman St) to pick up the car. Use the hotel drop-off point to load the bags if that's easier</li>
         <li>Do a final sweep for teddies, Tonies and chargers</li>
       </ul>
-      <div class="sub-h">🏰 10:00am: Warwick Castle</div>
+      <div class="sub-h">🏰 10:00am: Warwick Castle <span class="booked">✅ Booked</span></div>
       <ul>
         <li>🚗 About 40 min drive from central Birmingham (M42 / M40)</li>
-        <li>🎄 <b>Christmas at the Castle</b> is on (daytime 10am–4pm). <b>Pre-book tickets</b> online</li>
+        <li>🎟️ <b>Tickets booked</b> for 10am onwards</li>
+        <li>🎄 <b>Christmas at the Castle</b> is on (daytime 10am–4pm)</li>
         <li>🐦 Ramparts, towers, the dungeon and the big trebuchet. Little legs will need breaks!</li>
         <li>🅿️ Castle car parks are signed as you come into Warwick (paid, so check whether to pre-book)</li>
       </ul>
       <div class="sub-h">🍔 McDonald's on the way home</div>
       <p>Then home to LU7 3JN, about 1¼–1½ hrs from Warwick. A Happy Meal and maybe a nap 💤</p>
       <div class="kid-tip"><b>Tip:</b> Castles are cold and windy in December. Hats, gloves and an extra layer, and keep a flask of something warm in the car.</div>
-      <a class="maplink" target="_blank" href="https://www.warwick-castle.com/">🎟️ Warwick Castle tickets</a>
+      <a class="maplink" target="_blank" href="https://www.warwick-castle.com/">🏰 Warwick Castle website</a>
       <a class="maplink" target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;destination=Warwick+Castle+car+park">🧭 Directions to Warwick Castle</a>
       <a class="maplink" target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;destination=LU7+3JN">🧭 Directions home (LU7 3JN)</a>
     </div>
@@ -472,11 +515,11 @@
       </ul>
     </div>
     <div class="info-card">
-      <h3>🎟️ Book ahead</h3>
+      <h3>🎟️ Tickets</h3>
       <ul>
-        <li>SEA LIFE: 10am slot (look for a combo ticket)</li>
-        <li>LEGOLAND Discovery Centre: 1pm slot</li>
-        <li>Warwick Castle: Sunday, pre-booked tickets needed</li>
+        <li>✅ SEA LIFE: Sat 10:00, booked</li>
+        <li>✅ LEGOLAND Discovery Centre: Sat 13:00, booked</li>
+        <li>✅ Warwick Castle: Sun from 10:00, booked</li>
         <li>B4 Car Park: check how the hotel deal works</li>
         <li>Christmas Market: free, just turn up!</li>
       </ul>
@@ -506,7 +549,7 @@
 
 </main>
 
-<footer>Made with 🎄 &amp; 🧱 for a festive Birmingham weekend · Have the best time! 💛</footer>
+<footer>🎄 Made with tinsel &amp; twinkly lights for a festive Birmingham weekend · Merry Christmas! 🎅⭐</footer>
 
 <script>
 /* ---------- TABS ---------- */
@@ -546,6 +589,31 @@ function tick(){
   document.getElementById('cd-min').textContent=min;
   document.getElementById('cd-sleeps').textContent=Math.ceil(d/86400000);
 }
+/* sleeps till Christmas (counts midnights until 25 December) */
+function xmasTick(){
+  const now=new Date(), y=now.getMonth()===11&&now.getDate()>25?now.getFullYear()+1:now.getFullYear();
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const n=Math.round((new Date(y,11,25)-today)/86400000);
+  document.getElementById('cd-xmas').textContent=n===0?'🎁':n;
+}
+xmasTick(); setInterval(xmasTick,60000);
+
+/* ---------- SNOW ---------- */
+(function letItSnow(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const flakes=['❄','❅','❆','•'];
+  const count=window.innerWidth<640?18:32;
+  for(let i=0;i<count;i++){
+    const f=document.createElement('div');
+    f.className='snowflake'; f.textContent=flakes[i%flakes.length];
+    f.style.left=Math.random()*100+'vw';
+    f.style.fontSize=(8+Math.random()*14)+'px';
+    f.style.opacity=(.5+Math.random()*.5).toFixed(2);
+    f.style.animationDuration=(9+Math.random()*12)+'s';
+    f.style.animationDelay=(-Math.random()*20)+'s';
+    document.body.appendChild(f);
+  }
+})();
 tick(); setInterval(tick,30000);
 
 /* ---------- PACKING LIST (winter city break edition) ---------- */
@@ -688,7 +756,7 @@ function wiggleBreak(){machineSay(pick(wiggles))}
 
 /* ---------- SPARKLE ---------- */
 function sparkle(){
-  const e=['⭐','✨','🎉','🌟','💛'][Math.floor(Math.random()*5)];
+  const e=['⭐','❄️','🎄','🎁','🔔','🎅'][Math.floor(Math.random()*6)];
   const s=document.createElement('div');
   s.className='emoji-rain'; s.textContent=e;
   s.style.left=Math.random()*100+'vw';
